@@ -1,0 +1,20 @@
+{
+  "name": "skycast-weatherapi-netlify",
+  "version": "1.0.0",
+  "description": "Responsive weather app using WeatherAPI.com through a secure Netlify Function.",
+  "main": "index.html",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "npx netlify dev"
+  },
+  "keywords": [
+    "weather",
+    "weatherapi",
+    "netlify",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkyCast is a responsive WeatherAPI powered weather app with city search, current weather, humidity, wind, UV, and forecast." />
+  <meta name="theme-color" content="#101828" />
+  <title>SkyCast Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-orb orb-three"></div>
+
+    <header class="site-header">
+      <a href="#" class="brand" aria-label="SkyCast Home">
+        <span class="brand-icon">☁️</span>
+        <span>
+          <strong>SkyCast</strong>
+          <small>Weather Dashboard</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <span class="api-badge">Secure Netlify API</span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark and light mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="hero-card glass-card" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Real-time weather app</p>
+          <h1 id="heroTitle">Search any city and get live weather instantly.</h1>
+          <p class="hero-text">Temperature, humidity, wind, UV index, rain chance, sunrise, sunset, visibility, and a 5-day forecast in a clean mobile-ready interface.</p>
+        </div>
+
+        <form class="search-panel" id="searchForm" autocomplete="off">
+          <label for="cityInput" class="sr-only">Search city</label>
+          <div class="search-box">
+            <span aria-hidden="true">🔎</span>
+            <input id="cityInput" name="city" type="search" placeholder="Search city, e.g. Lucknow" required />
+            <button type="submit">Search</button>
+          </div>
+          <div class="search-actions">
+            <button class="soft-btn" id="locationBtn" type="button">📍 Use my location</button>
+            <button class="soft-btn" id="unitToggle" type="button">°C / °F</button>
+          </div>
+        </form>
+
+        <div class="recent-wrap" id="recentWrap" aria-live="polite"></div>
+      </section>
+
+      <section class="weather-grid" aria-live="polite">
+        <article class="current-card glass-card" id="currentCard">
+          <div class="empty-state">
+            <div class="empty-icon">🌦️</div>
+            <h2>Search a city to start</h2>
+            <p>Try Lucknow, Mumbai, Delhi, Bengaluru, London, Tokyo, or New York.</p>
+          </div>
+        </article>
+
+        <aside class="side-panel">
+          <article class="glass-card mini-card">
+            <div>
+              <p class="card-label">Local time</p>
+              <h2 id="localTime">--:--</h2>
+            </div>
+            <span class="mini-icon">🕒</span>
+          </article>
+
+          <article class="glass-card mini-card">
+            <div>
+              <p class="card-label">Saved city</p>
+              <h2 id="savedCity">None</h2>
+            </div>
+            <span class="mini-icon">⭐</span>
+          </article>
+
+          <article class="glass-card tips-card">
+            <p class="card-label">Weather tip</p>
+            <h3 id="weatherTip">Weather changes fast. Always check before travelling.</h3>
+          </article>
+        </aside>
+      </section>
+
+      <section class="forecast-section glass-card" aria-labelledby="forecastTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Next days</p>
+            <h2 id="forecastTitle">5-Day Forecast</h2>
+          </div>
+          <span id="updatedAt">Not updated yet</span>
+        </div>
+        <div class="forecast-list" id="forecastList">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

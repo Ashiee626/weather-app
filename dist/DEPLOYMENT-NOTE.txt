@@ -1,0 +1,1 @@
+This dist folder is generated for static publishing. Netlify Functions remain in /netlify/functions and are deployed by Netlify using netlify.toml. Add WEATHER_API_KEY in Netlify Environment Variables.
